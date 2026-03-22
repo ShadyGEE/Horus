@@ -1,18 +1,8 @@
-import { daemonClient, type ProviderStatus } from "../ipc/client"
-import { shellState, workspaceSummary, type ContextLevel } from "./shell-state"
+import { daemonClient, type ContextLevel, type ProviderStatus, type ShellSnapshot } from "../ipc/client"
 
-export async function loadRuntimeSnapshot(level: ContextLevel) {
-  const summaryMessage = await daemonClient.requestWorkspaceSummary(level)
-  const approvalsMessage = await daemonClient.requestApprovals()
-  const providerStatus = await daemonClient.requestProviderStatus()
-
-  return {
-    summary: workspaceSummary(level),
-    summaryMessage,
-    approvalsMessage,
-    providerStatus,
-    shellState,
-  }
+export function loadRuntimeSnapshot(level: ContextLevel) {
+  const snapshot = daemonClient.requestShellSnapshot(level)
+  return snapshot
 }
 
 export function providerStatusLabel(status: ProviderStatus) {
@@ -29,4 +19,9 @@ export function providerStatusLabel(status: ProviderStatus) {
   }
 
   return `Provider Unverified (${status.mode})`
+}
+
+export function approvalsLabel(snapshot: ShellSnapshot) {
+  const pending = snapshot.approvals.filter((item) => item.status === "pending").length
+  return `${pending} approvals pending`
 }

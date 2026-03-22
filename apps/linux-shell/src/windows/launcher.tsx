@@ -1,4 +1,8 @@
+import { loadRuntimeSnapshot, providerStatusLabel } from "../state/runtime"
+
 export default function Launcher() {
+  const snapshot = loadRuntimeSnapshot("level0")
+
   return (
     <window
       name="horus-launcher"
@@ -12,8 +16,9 @@ export default function Launcher() {
         <box vertical class="horus-section" spacing={8}>
           <label xalign={0} label="Suggested actions" />
           <label xalign={0} label="- Open terminal" />
-          <label xalign={0} label="- Summarize current workspace" />
-          <label xalign={0} label="- Search provider settings" />
+          <label xalign={0} label={`- Summarize ${snapshot.context.workspace}`} />
+          <label xalign={0} label={`- Search provider settings (${providerStatusLabel(snapshot.providers)})`} />
+          <label xalign={0} label={`- Inspect persistence (${snapshot.persistence.backend})`} />
         </box>
       </box>
     </window>

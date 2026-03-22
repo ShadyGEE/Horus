@@ -18,6 +18,12 @@ Ping the daemon:
 node services/agent-daemon/client.mjs health.ping
 ```
 
+Exercise the current read/write runtime path:
+
+```bash
+node scripts/exercise-daemon.mjs
+```
+
 Request shell context:
 
 ```bash
@@ -33,10 +39,18 @@ node services/agent-daemon/client.mjs shell.context.request '{"level":"level0"}'
 
 - `health.ping`
 - `shell.context.request`
+- `shell.snapshot`
 - `shell.approvals.list`
+- `shell.approvals.update`
 - `shell.notifications.list`
 - `shell.action.propose`
 - `provider.status`
+- `provider.profile.upsert`
+- `provider.routing.set`
 - `persistence.status`
+- `settings.get`
+- `settings.set`
 - `memory.list`
+- `memory.upsert`
+- `memory.delete`
 - `audit.list`

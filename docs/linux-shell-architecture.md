@@ -64,6 +64,10 @@ This is the reserved location for the GTK/PTTY-backed terminal implementation.
 4. Shell windows attach through GTK layer-shell behavior.
 5. Terminal and shell surfaces communicate with the daemon over local IPC.
 
+## Current shell-daemon bridge
+
+The AGS shell client in `apps/linux-shell/src/ipc/client.ts` now calls the live daemon through the Node IPC client script, with daemon responses feeding the bar, side panel, launcher, and notifications surfaces.
+
 ## Packaging target
 
 Near-term:

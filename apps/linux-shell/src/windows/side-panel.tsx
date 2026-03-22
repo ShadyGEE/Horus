@@ -1,6 +1,8 @@
-import { shellState, workspaceSummary } from "../state/shell-state"
+import { loadRuntimeSnapshot } from "../state/runtime"
 
 export default function SidePanel() {
+  const snapshot = loadRuntimeSnapshot("level0")
+
   return (
     <window
       name="horus-side-panel"
@@ -15,27 +17,27 @@ export default function SidePanel() {
           class="horus-muted"
           wrap
           xalign={0}
-          label={workspaceSummary(shellState.contextLevel)}
+          label={snapshot.context.summary}
         />
 
         <box vertical class="horus-section" spacing={8}>
           <label xalign={0} label="Approvals Inbox" />
-          {shellState.approvals.map((item) => (
-            <label xalign={0} wrap label={`- ${item}`} />
+          {snapshot.approvals.map((item) => (
+            <label xalign={0} wrap label={`- ${item.title} (${item.status})`} />
           ))}
         </box>
 
         <box vertical class="horus-section" spacing={8}>
           <label xalign={0} label="Memory Center" />
-          {shellState.memories.map((item) => (
-            <label xalign={0} wrap label={`- ${item}`} />
+          {snapshot.memories.map((item) => (
+            <label xalign={0} wrap label={`- ${item.content}`} />
           ))}
         </box>
 
         <box vertical class="horus-section" spacing={8}>
           <label xalign={0} label="Activity Timeline" />
-          {shellState.activity.map((item) => (
-            <label xalign={0} wrap label={`- ${item}`} />
+          {snapshot.audit.map((item) => (
+            <label xalign={0} wrap label={`- ${item.action_proposed}: ${item.result}`} />
           ))}
         </box>
       </box>

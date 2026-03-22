@@ -1,10 +1,13 @@
 import { Gtk } from "ags/gtk4"
+import { loadRuntimeSnapshot, approvalsLabel, providerStatusLabel } from "../state/runtime"
 
 type BarProps = {
   anchor: number
 }
 
 export default function Bar({ anchor }: BarProps) {
+  const snapshot = loadRuntimeSnapshot("level0")
+
   return (
     <window
       name="horus-bar"
@@ -19,9 +22,9 @@ export default function Bar({ anchor }: BarProps) {
         </box>
 
         <box $type="center" spacing={10}>
-          <label class="horus-chip" label="Workspace 2" />
-          <label class="horus-chip" label="3 approvals pending" />
-          <label class="horus-chip" label="Provider OK" />
+          <label class="horus-chip" label={snapshot.context.workspace} />
+          <label class="horus-chip" label={approvalsLabel(snapshot)} />
+          <label class="horus-chip" label={providerStatusLabel(snapshot.providers)} />
         </box>
 
         <box $type="end" spacing={10}>

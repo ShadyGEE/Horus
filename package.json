@@ -13,7 +13,8 @@
     "linux:runtime-check": "node scripts/verify-linux-runtime.mjs",
     "daemon:start": "node services/agent-daemon/server.mjs",
     "daemon:ping": "node services/agent-daemon/client.mjs health.ping",
-    "daemon:context": "node services/agent-daemon/client.mjs shell.context.request"
+    "daemon:context": "node services/agent-daemon/client.mjs shell.context.request",
+    "daemon:exercise": "node scripts/exercise-daemon.mjs"
   },
   "dependencies": {
     "better-sqlite3": "^12.8.0"
