@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horus Workspace</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --panel: rgba(15, 23, 42, 0.8);
+      --line: rgba(255,255,255,0.1);
+      --text: #e5e7eb;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at top left, rgba(245, 158, 11, 0.18), transparent 30%),
+        radial-gradient(circle at bottom right, rgba(14, 165, 233, 0.15), transparent 30%),
+        var(--bg);
+      padding: 40px 24px;
+    }
+    .wrap {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1, p { margin: 0; }
+    .eyebrow {
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .lead {
+      color: var(--muted);
+      margin-top: 14px;
+      max-width: 760px;
+      line-height: 1.6;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-top: 28px;
+    }
+    .card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: var(--panel);
+      padding: 22px;
+    }
+    .card p {
+      color: var(--muted);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+    code {
+      display: inline-block;
+      margin-top: 18px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.06);
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <p class="eyebrow">Horus</p>
+    <h1>Aegis OS bootstrap workspace</h1>
+    <p class="lead">
+      This workspace contains the current shell, terminal, and provider setup MVP along with the supporting docs,
+      schemas, and service stubs. Use the links below to move through the prototype.
+    </p>
+
+    <section class="grid">
+      <a class="card" href="/apps/shell-ui/index.html">
+        <h2>Shell UI</h2>
+        <p>Desktop shell surface with context levels, approvals, memory, and an activity timeline.</p>
+        <code>/apps/shell-ui/index.html</code>
+      </a>
+      <a class="card" href="/apps/terminal-ui/index.html">
+        <h2>Terminal UI</h2>
+        <p>Terminal agent prototype with classification, AI fallback, dangerous-command gating, and repair flow.</p>
+        <code>/apps/terminal-ui/index.html</code>
+      </a>
+      <a class="card" href="/apps/settings-ui/index.html">
+        <h2>Settings UI</h2>
+        <p>AI Provider Setup flow with shared vs separate routing and secure-reference modeling.</p>
+        <code>/apps/settings-ui/index.html</code>
+      </a>
+    </section>
+  </main>
+</body>
+</html>

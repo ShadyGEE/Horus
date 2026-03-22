@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Horus Shell
+Comment=AI-native desktop shell layer for Linux
+Exec=/home/%u/.local/bin/horus-shell
+X-GNOME-Autostart-enabled=true
+NoDisplay=false
+Terminal=false
+Categories=System;

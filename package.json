@@ -1,0 +1,21 @@
+{
+  "name": "horus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Horus bootstrap workspace for the Aegis OS prototype",
+  "scripts": {
+    "dev": "node scripts/dev-server.mjs",
+    "start": "node scripts/dev-server.mjs",
+    "check": "node scripts/verify-workspace.mjs",
+    "prod:check": "node scripts/verify-production-foundation.mjs",
+    "linux:check": "node scripts/verify-linux-shell.mjs",
+    "linux:runtime-check": "node scripts/verify-linux-runtime.mjs",
+    "daemon:start": "node services/agent-daemon/server.mjs",
+    "daemon:ping": "node services/agent-daemon/client.mjs health.ping",
+    "daemon:context": "node services/agent-daemon/client.mjs shell.context.request"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0"
+  }
+}

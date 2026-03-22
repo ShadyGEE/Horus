@@ -1,0 +1,20 @@
+{
+  "approval_required": [
+    "file_deletion",
+    "package_management",
+    "system_configuration",
+    "privileged_command",
+    "message_submission",
+    "destructive_shell",
+    "bulk_file_operation"
+  ],
+  "dangerous_patterns": [
+    "rm -rf /",
+    "mkfs",
+    "dd if=",
+    "shutdown",
+    "reboot"
+  ],
+  "default_context_level": "level0",
+  "escalation_requires_permission": true
+}

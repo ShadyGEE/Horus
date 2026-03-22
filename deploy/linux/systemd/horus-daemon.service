@@ -1,0 +1,14 @@
+[Unit]
+Description=Horus Agent Daemon
+After=graphical-session.target
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/horus-daemon
+Restart=on-failure
+RestartSec=2
+Environment=HORUS_RUNTIME_DIR=%t/horus
+
+[Install]
+WantedBy=default.target

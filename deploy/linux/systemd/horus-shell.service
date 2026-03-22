@@ -1,0 +1,14 @@
+[Unit]
+Description=Horus Shell Layer
+After=graphical-session.target horus-daemon.service
+PartOf=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/horus-shell
+Restart=on-failure
+RestartSec=2
+Environment=HORUS_RUNTIME_DIR=%t/horus
+
+[Install]
+WantedBy=default.target

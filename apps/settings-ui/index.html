@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horus Settings UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <div>
+        <p class="eyebrow">Setup Wizard</p>
+        <h1>AI Provider Setup</h1>
+      </div>
+      <nav class="links">
+        <a href="../shell-ui/index.html">Shell</a>
+        <a href="../terminal-ui/index.html">Terminal</a>
+        <a href="../settings-ui/index.html" class="active">Settings</a>
+      </nav>
+    </header>
+
+    <section class="grid">
+      <article class="card">
+        <div class="card-head">
+          <h2>Configuration mode</h2>
+          <button id="skipButton" class="ghost">Skip for now</button>
+        </div>
+
+        <div class="toggle-row">
+          <button id="sharedModeButton" class="mode-button active">Use one API for all AI features</button>
+          <button id="separateModeButton" class="mode-button">Use separate APIs for Shell and Terminal</button>
+        </div>
+
+        <form id="providerForm" class="form">
+          <div class="section-title">Shared or shell profile</div>
+          <label>Provider
+            <select id="primaryProvider">
+              <option value="openai_compatible">OpenAI-compatible</option>
+              <option value="anthropic_adapter">Anthropic adapter</option>
+              <option value="local_gateway">Local gateway</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+          <label>API key
+            <input id="primaryApiKey" type="password" placeholder="sk-live-..." />
+          </label>
+          <label>Base URL (optional)
+            <input id="primaryBaseUrl" placeholder="https://api.example.com/v1" />
+          </label>
+          <label>Shell model
+            <input id="shellModel" value="gpt-5.1" />
+          </label>
+          <label>Terminal model
+            <input id="terminalModel" value="gpt-5.1-mini" />
+          </label>
+
+          <div id="separateFields" class="separate-fields hidden">
+            <div class="section-title">Terminal profile</div>
+            <label>Terminal provider
+              <select id="terminalProvider">
+                <option value="openai_compatible">OpenAI-compatible</option>
+                <option value="anthropic_adapter">Anthropic adapter</option>
+                <option value="local_gateway">Local gateway</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+            <label>Terminal API key
+              <input id="terminalApiKey" type="password" placeholder="local or remote key" />
+            </label>
+            <label>Terminal base URL (optional)
+              <input id="terminalBaseUrl" placeholder="http://localhost:11434/v1" />
+            </label>
+            <label>Terminal model
+              <input id="terminalSeparateModel" value="local-terminal-ops" />
+            </label>
+          </div>
+
+          <details>
+            <summary>Advanced</summary>
+            <p class="muted">Future-compatible area for custom headers, retries, timeouts, and adapter-specific options.</p>
+          </details>
+
+          <div class="actions">
+            <button type="button" id="validateButton" class="primary">Test connection</button>
+            <button type="submit" class="secondary">Save configuration</button>
+          </div>
+        </form>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <h2>Runtime routing</h2>
+          <span class="badge">Secure by reference</span>
+        </div>
+        <pre id="routingPreview" class="preview"></pre>
+        <div id="validationStatus" class="status-box">No validation run yet.</div>
+        <ul class="notes">
+          <li>API keys are represented as secure `secret_ref` values only.</li>
+          <li>If validation fails, entered values remain available for review.</li>
+          <li>Shell and Terminal can be enabled independently in separate mode.</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

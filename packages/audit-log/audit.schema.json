@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Audit Entry",
+  "type": "object",
+  "required": [
+    "timestamp",
+    "user_request",
+    "agent",
+    "tools_used",
+    "action_proposed",
+    "approval_status",
+    "result"
+  ],
+  "properties": {
+    "timestamp": { "type": "string", "format": "date-time" },
+    "user_request": { "type": "string" },
+    "agent": { "type": "string", "enum": ["shell", "terminal", "planner"] },
+    "tools_used": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "action_proposed": { "type": "string" },
+    "action_executed": { "type": ["string", "null"] },
+    "approval_status": { "type": "string", "enum": ["not-needed", "pending", "approved", "denied"] },
+    "result": { "type": "string" },
+    "rollback_hint": { "type": ["string", "null"] }
+  }
+}

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horus Shell UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell-layout">
+    <aside class="dock">
+      <div class="brand">HORUS</div>
+      <a href="../shell-ui/index.html" class="dock-link active">Shell</a>
+      <a href="../terminal-ui/index.html" class="dock-link">Terminal</a>
+      <a href="../settings-ui/index.html" class="dock-link">Settings</a>
+    </aside>
+
+    <main class="desktop">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Aegis OS Prototype</p>
+          <h1>AI-native shell surface</h1>
+        </div>
+        <div class="status-strip">
+          <span>Workspace 2</span>
+          <span>3 approvals pending</span>
+          <span>Provider OK</span>
+        </div>
+      </header>
+
+      <section class="hero-grid">
+        <article class="panel large">
+          <div class="panel-head">
+            <h2>Desktop shell</h2>
+            <button id="summarizeButton" class="primary">Summarize current work</button>
+          </div>
+          <p class="muted">
+            The shell agent starts from metadata-only context and escalates with permission.
+          </p>
+          <div id="shellSummary" class="summary-box"></div>
+          <div class="context-row">
+            <button data-level="level0" class="context-button active">Level 0</button>
+            <button data-level="level1" class="context-button">Level 1</button>
+            <button data-level="level2" class="context-button">Level 2</button>
+          </div>
+        </article>
+
+        <article class="panel side">
+          <div class="panel-head">
+            <h2>Assistant rail</h2>
+            <span class="badge">Shell Agent</span>
+          </div>
+          <div id="assistantFeed" class="feed"></div>
+        </article>
+      </section>
+
+      <section class="three-up">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Approvals inbox</h2>
+            <button id="approveFocusButton" class="ghost">Approve focus mode</button>
+          </div>
+          <ul id="approvalList" class="list"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Memory center</h2>
+            <span class="badge">Inspectable</span>
+          </div>
+          <ul class="list">
+            <li>User prefers concise terminal explanations.</li>
+            <li>Project context: Horus is the bootstrap repo for Aegis OS.</li>
+            <li>Approved pattern: Focus mode can mute notifications for 45 minutes.</li>
+          </ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Activity timeline</h2>
+            <span class="badge">Audited</span>
+          </div>
+          <ul id="timeline" class="list"></ul>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

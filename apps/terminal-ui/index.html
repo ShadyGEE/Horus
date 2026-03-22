@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Horus Terminal UI</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="layout">
+    <nav class="nav">
+      <a href="../shell-ui/index.html">Shell</a>
+      <a href="../terminal-ui/index.html" class="active">Terminal</a>
+      <a href="../settings-ui/index.html">Settings</a>
+    </nav>
+
+    <main class="terminal-shell">
+      <section class="terminal-panel">
+        <div class="toolbar">
+          <div>
+            <p class="eyebrow">Terminal Agent</p>
+            <h1>PTY-backed behavior prototype</h1>
+          </div>
+          <div class="pills">
+            <span>Classification pipeline</span>
+            <span>Repair flow</span>
+            <span>Safety gating</span>
+          </div>
+        </div>
+
+        <div class="terminal-window">
+          <div class="terminal-tabs">
+            <span class="tab active">main</span>
+            <span class="tab">logs</span>
+            <span class="tab">ops</span>
+          </div>
+          <div id="output" class="output"></div>
+          <form id="terminalForm" class="input-row">
+            <span class="prompt">horus@aegis:~$</span>
+            <input id="commandInput" autocomplete="off" placeholder="Try `ls`, `git pus origin main`, or `how do I find large files?`" />
+            <button type="submit">Run</button>
+          </form>
+        </div>
+      </section>
+
+      <aside class="side-panel">
+        <article class="card">
+          <h2>Last classification</h2>
+          <p id="classificationText">Awaiting input.</p>
+        </article>
+
+        <article class="card">
+          <h2>Suggested fix</h2>
+          <div id="repairBox" class="repair-box">No repair suggestion yet.</div>
+          <button id="insertFixButton" class="ghost">Insert suggested command</button>
+        </article>
+      </aside>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

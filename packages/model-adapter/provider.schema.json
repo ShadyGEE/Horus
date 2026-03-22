@@ -1,0 +1,21 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Provider Routing Config",
+  "type": "object",
+  "required": ["mode", "shell_profile_id", "terminal_profile_id"],
+  "properties": {
+    "mode": {
+      "type": "string",
+      "enum": ["shared", "separate"]
+    },
+    "shared_profile_id": {
+      "type": ["string", "null"]
+    },
+    "shell_profile_id": {
+      "type": ["string", "null"]
+    },
+    "terminal_profile_id": {
+      "type": ["string", "null"]
+    }
+  }
+}

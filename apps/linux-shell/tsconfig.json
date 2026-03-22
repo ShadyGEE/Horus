@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "jsx": "react-jsx",
+    "jsxImportSource": "ags",
+    "strict": true,
+    "allowJs": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["app.tsx", "src/**/*.ts", "src/**/*.tsx"]
+}

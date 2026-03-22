@@ -1,0 +1,28 @@
+{
+  "tools": [
+    {
+      "id": "active_window_inspector",
+      "surface": "shell",
+      "risk": "low",
+      "permission": "screen metadata access"
+    },
+    {
+      "id": "app_launcher",
+      "surface": "shell",
+      "risk": "medium",
+      "permission": "app launch"
+    },
+    {
+      "id": "screenshot_tool",
+      "surface": "shell",
+      "risk": "high",
+      "permission": "screenshot access"
+    },
+    {
+      "id": "terminal_execute",
+      "surface": "terminal",
+      "risk": "variable",
+      "permission": "terminal execution"
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Horus IPC Envelope",
+  "type": "object",
+  "required": ["id", "source", "target", "type", "timestamp", "payload"],
+  "properties": {
+    "id": { "type": "string" },
+    "source": {
+      "type": "string",
+      "enum": ["shell-ui", "terminal-ui", "settings-ui", "agent-daemon"]
+    },
+    "target": {
+      "type": "string",
+      "enum": ["shell-ui", "terminal-ui", "settings-ui", "agent-daemon", "policy-service", "memory-service", "pty-service"]
+    },
+    "type": { "type": "string" },
+    "timestamp": { "type": "string", "format": "date-time" },
+    "payload": { "type": "object" }
+  }
+}
